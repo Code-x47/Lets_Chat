@@ -1,0 +1,33 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use App\Models\User;
+use Illuminate\Http\Request;
+
+class ChatController extends Controller
+{
+    
+    
+public function index()
+{
+    $users = User::whereNot('id',auth()->id())->get();
+    return view('dashboard', compact('users'));
+}
+
+public function chat() {
+   $users = User::whereNot('id',auth()->id())->get();
+   return view('chat', compact('users')); 
+}
+
+
+public function privatechat($id) {
+    $user = User::find($id);
+    return view('privatechat',compact('user'));
+
+}
+
+
+
+
+}
