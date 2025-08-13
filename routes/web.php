@@ -12,6 +12,10 @@ Route::get('/dashboard',[ChatController::class,"index"])->middleware(['auth', 'v
 Route::get('chat',[ChatController::class,"chat"])->middleware(['auth', 'verified'])->name('chat');
 
 Route::get('privatechat/{id}',[ChatController::class,"privatechat"])->middleware(['auth', 'verified'])->name('privatechat');
+
+Route::get('/message/{friend}',[ChatController::class,"ChatMessage"])->middleware(['auth', 'verified'])->name('chatmessage');
+
+Route::Post('/message/{friend}',[ChatController::class,"SendMessage"])->middleware(['auth', 'verified'])->name('sendmessage');
 /*
 Route::get('/dashboard', function () {
     return view('dashboard');

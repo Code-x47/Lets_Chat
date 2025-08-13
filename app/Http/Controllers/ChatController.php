@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\User;
+use App\Models\ChatMessage;
 use Illuminate\Http\Request;
 
 class ChatController extends Controller
@@ -22,11 +23,39 @@ public function chat() {
 
 
 public function privatechat($id) {
-    $user = User::find($id);
-    return view('privatechat',compact('user'));
+    $friend = User::find($id);
+    return view('privatechat',compact('friend'));
 
 }
 
+public function chatMessage(User $friend) {
+   return ChatMessage::query()
+          ->where(function($query) use($friend) {
+           $query->where('sender_id',auth()->id())
+           ->where('reciever_id',$friend->id);
+
+           })
+           
+           ->orWhere(function($query) use($friend) {
+            $query->where('sender_id',$friend->id)
+            ->where('reciever_id',auth()->id());
+           })
+
+           ->with(['sender','reciever'])
+           ->orderBy('id','asc')
+           ->get();
+}
+
+
+public function SendMessage(User $friend) {
+   $message = ChatMessage::create([
+    'sender_id' => auth()->id(),
+    'reciever_id' => $friend->id,
+    'text' => request()->input('message')
+   ]);
+
+   return $message;
+}
 
 
 
