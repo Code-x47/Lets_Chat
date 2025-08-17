@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\User;
 use App\Models\ChatMessage;
 use Illuminate\Http\Request;
+use App\Events\MessageSentEvent;
 
 class ChatController extends Controller
 {
@@ -48,13 +49,16 @@ public function chatMessage(User $friend) {
 
 
 public function SendMessage(User $friend) {
-   $message = ChatMessage::create([
+ $message = ChatMessage::create([
     'sender_id' => auth()->id(),
     'reciever_id' => $friend->id,
     'text' => request()->input('message')
    ]);
+  
+   broadcast(new MessageSentEvent($message))->toOthers();
 
-   return $message;
+  return response()->json($message);
+
 }
 
 

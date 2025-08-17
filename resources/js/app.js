@@ -1,4 +1,5 @@
 import './bootstrap';
+import './echo'; 
 
 // ✅ Alpine.js Setup
 import Alpine from 'alpinejs';

@@ -43,6 +43,8 @@
 <script setup>
 import {onMounted, ref } from 'vue';
 import axios from 'axios';
+import Echo from 'laravel-echo';
+
 
 
 const props = defineProps({
@@ -76,8 +78,16 @@ onMounted(() => {
     })
     .catch((error) => {
       console.error('Error fetching messages:', error)
-    })
-}) 
+    });
+ 
+    window.Echo.private(`chat.${props.currentUser.id}`)
+        .listen('MessageSentEvent', (response) => {
+            messages.value.push({
+                sender: response.sender_id === props.currentUser.id ? 'me' : 'other',
+                text: response.text
+            });
+        });
+});
 
 
 // Method to send a message
@@ -87,10 +97,16 @@ function sendMessage() {
   axios.post(`/message/${props.friend.id}`, {
     message: newMessage.value,
   }).then((response) => {
-    messages.value.push(response.data);
+    const msg = response.data;
+    messages.value.push({
+      sender: msg.sender_id === props.currentUser.id ? 'me' : 'other',
+      text: msg.text
+    });
     // Clear input
     newMessage.value = ''
-  })
+  });
+
+    
 }
   // Add user's message
  // messages.value.push({ sender: 'me', text: newMessage.value })
