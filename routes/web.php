@@ -2,6 +2,7 @@
 
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\ChatController;
+use App\Http\Controllers\UserController;
 use App\Http\Controllers\ProfileController;
 
 Route::get('/', function () {
@@ -16,6 +17,7 @@ Route::get('privatechat/{id}',[ChatController::class,"privatechat"])->middleware
 Route::get('/message/{friend}',[ChatController::class,"ChatMessage"])->middleware(['auth', 'verified'])->name('chatmessage');
 
 Route::Post('/message/{friend}',[ChatController::class,"SendMessage"])->middleware(['auth', 'verified'])->name('sendmessage');
+Route::get('/edit/{id}',[UserController::Class,"editUser"])->name('edit.user');
 /*
 Route::get('/dashboard', function () {
     return view('dashboard');

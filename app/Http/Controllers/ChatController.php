@@ -14,7 +14,8 @@ class ChatController extends Controller
 public function index()
 {
     $users = User::whereNot('id',auth()->id())->get();
-    return view('dashboard', compact('users'));
+    $me = User::where('id',auth()->id())->first();
+    return view('dashboard', compact('users','me'));
 }
 
 public function chat() {
